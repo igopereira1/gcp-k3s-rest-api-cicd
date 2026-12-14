@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api-service
+  namespace: orders-api
+spec:
+  type: ClusterIP
+  selector:
+    app: orders-api
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8000
